@@ -228,3 +228,10 @@ details[open] p,details[open] a{animation:appear .35s both}
  .embers,#spray{display:none}
 }
 
+
+.mobile-play{display:flex;align-items:center;justify-content:center;gap:12px;width:calc(84% + 15px);margin:0 auto 14px;min-height:54px;color:#052423;background:linear-gradient(115deg,#6de3ce,#c9fff1 52%,#65cbb6);font-size:clamp(18px,1.4vw,25px);font-weight:900;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);transition:transform .2s}
+.mobile-play:hover,.mobile-play:focus-visible{transform:scale(1.04);background:#fff1b7}
+.mobile-play svg{width:20px;fill:currentColor}
+.mobile-play small{font:700 11px system-ui;letter-spacing:1px;border:1px solid #18514e66;border-radius:4px;padding:3px 6px}
+@media(max-width:900px),(max-aspect-ratio:1/1){.intro{bottom:7%}.mobile-play{margin-bottom:10px;width:100%;min-height:50px}.hero{min-height:770px}}
+@media(max-width:370px){.mobile-play{gap:5px;font-size:16px}}

@@ -2,6 +2,7 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const strings = {
   he: {
+    mobile:"שחק עכשיו בטלפון",
     title: "הורדת המשחק", home: "ראשי", about: "על המשחק", gallery: "גלריה", guide: "איך מתקינים?",
     tag: "הוא הוריד את המים. המים הורידו אותו.", win: "הורדה ל־Windows", mac: "הורדה ל־Mac",
     version: "גרסה 1.2", free: "להורדה בחינם", music:"מוזיקה", menu:"תפריט", down:"גלילה למטה",
@@ -10,6 +11,7 @@ const strings = {
     frames:["ממלכת הפלוצים","רב־פקד סתימה","המלך הנפוח","הקרב מול לונה","מסלול הירח","רס״ר סחיטה","עולם השינה","המטבח של חתירה"]
   },
   ru: {
+    mobile:"Играть на телефоне",
     title:"Скачать игру", home:"Главная", about:"Об игре", gallery:"Галерея", guide:"Как установить?",
     tag:"Он спустил воду. Вода спустила его.", win:"Скачать для Windows", mac:"Скачать для Mac",
     version:"Версия 1.2", free:"Бесплатно", music:"Музыка", menu:"Меню", down:"Прокрутить вниз",
