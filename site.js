@@ -220,15 +220,30 @@ dialog.addEventListener("close",manageFilm);
 $(".shot").addEventListener("click",()=>film.pause());
 const audio = $("audio");
 audio.volume = .33;
-$(".music").onclick = async () => {
-  if(audio.paused) {
-    try {await audio.play()} catch {window.open(audio.src,"_blank","noopener")}
-  } else audio.pause();
-};
-for (const event of ["play","pause"]) audio.addEventListener(event,()=>{
-  $(".music").setAttribute("aria-pressed",!audio.paused);
+const musicButton=$(".music");
+const intro=$("#encounter");
+if(intro.open){
+  intro.append(musicButton);
+  intro.addEventListener("close",()=>$(".now").before(musicButton),{once:true});
+}
+function syncMusic(){
+  musicButton.setAttribute("aria-pressed",String(!audio.paused));
   $(".now").classList.toggle("show",!audio.paused);
-});
+}
+function playMusic(){
+  audio.play().catch(syncMusic);
+}
+for(const event of ["play","pause","error"]) audio.addEventListener(event,syncMusic);
+musicButton.onclick=e=>{
+  e.stopPropagation();
+  if(audio.paused) playMusic();
+  else audio.pause();
+};
+// A language choice also unlocks audio on browsers requiring a gesture.
+document.addEventListener("click",e=>{
+  if(!musicButton.contains(e.target) && audio.paused) playMusic();
+},{capture:true,once:true});
+playMusic();
 if(!motion.matches){
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries) if(entry.isIntersecting){

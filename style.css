@@ -267,3 +267,4 @@ details[open] p,details[open] a{animation:appear .35s both}
  74%{transform:translate(-2px,1px)}
  89%{transform:translate(1px,0)}
 }
+#encounter .music{position:absolute;top:max(18px,env(safe-area-inset-top));right:max(5vw,env(safe-area-inset-right));color:white;border-color:#ffffff80;background:black;box-shadow:none}
