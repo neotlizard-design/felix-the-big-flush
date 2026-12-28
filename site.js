@@ -5,7 +5,7 @@ const strings = {
     mobile:"שחק עכשיו בטלפון",
     title: "הורדת המשחק", home: "ראשי", about: "על המשחק", gallery: "גלריה", guide: "איך מתקינים?",
     tag: "הוא הוריד את המים. המים הורידו אותו.", win: "הורדה ל־Windows", mac: "הורדה ל־Mac",
-    version: "גרסה 1.4", free: "להורדה בחינם", music:"מוזיקה", menu:"תפריט", down:"גלילה למטה",
+    version: "גרסה 1.5.5", free: "להורדה בחינם", music:"מוזיקה", menu:"תפריט", down:"גלילה למטה",
     next:"התמונה הבאה", prev:"התמונה הקודמת", close:"סגירה", shot:"הגדלת תמונה",
     gameplay:"מתוך המשחק", playFilm:"ניגון הסרטון", stopFilm:"השהיית הסרטון", expand:"מסך מלא",
     frames:["ממלכת הפלוצים","רב־פקד סתימה","המלך הנפוח","הקרב מול לונה","מסלול הירח","רס״ר סחיטה","עולם השינה","המטבח של חתירה"]
@@ -14,7 +14,7 @@ const strings = {
     mobile:"Играть на телефоне",
     title:"Скачать игру", home:"Главная", about:"Об игре", gallery:"Галерея", guide:"Как установить?",
     tag:"Он спустил воду. Вода спустила его.", win:"Скачать для Windows", mac:"Скачать для Mac",
-    version:"Версия 1.4", free:"Бесплатно", music:"Музыка", menu:"Меню", down:"Прокрутить вниз",
+    version:"Версия 1.5.5", free:"Бесплатно", music:"Музыка", menu:"Меню", down:"Прокрутить вниз",
     next:"Далее",prev:"Назад",close:"Закрыть",shot:"Увеличить",
     gameplay:"В игре", playFilm:"Воспроизвести", stopFilm:"Пауза", expand:"На весь экран",
     frames:["Королевство газов","Майор Засор","Надутый король","Битва с Луной","По Луне","Старшина Отжим","Мир снов","Кухня Хатиры"],
@@ -196,14 +196,14 @@ if(!motion.matches){
     $(".embers").append(mote);
   }
 }
-// On a project Pages domain the installers live on the same repository's v1.4 release.
+// On a project Pages domain the installers live on the same repository's v1.5.5 release.
 if(location.hostname.endsWith(".github.io")){
   const owner=location.hostname.split(".")[0];
   const project=location.pathname.split("/")[1];
   if(/^[\w.-]+$/.test(project) && project!=="index.html"){
     for(const a of all("a[download]")){
       const file=a.getAttribute("href").split("/").pop();
-      a.href="https://github.com/"+owner+"/"+project+"/releases/download/v1.4/"+file;
+      a.href="https://github.com/"+owner+"/"+project+"/releases/download/v1.5.5/"+file;
     }
   }
 }
