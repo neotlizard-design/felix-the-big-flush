@@ -87,6 +87,37 @@ $("#language").onchange = e => {
 let saved;
 try {saved=localStorage.getItem("felix-lang")} catch {}
 setLanguage(saved);
+function encounter(){
+  const box=$("#encounter");
+  if(location.hash || !box.showModal) return;
+  const ru=language==="ru";
+  const lines=ru ? ["Феликс... помнишь, как ты ел курицу?", "Увидимся очень скоро."] :
+    ["פליקס... אכלת עוף, אתה זוכר?", "ניפגש בקרוב מאוד."];
+  const speech=box.querySelector(".speech");
+  speech.setAttribute("aria-label",ru?"Пропустить":"דילוג");
+  $("#taunt").textContent=lines.join(" ");
+  const timers=[];
+  function later(ms,fn){timers.push(setTimeout(fn,ms))}
+  function line(n){
+    const text=lines[n];
+    if(motion.matches){speech.textContent=text;return}
+    const pause=n===0 ? text.indexOf("...")+3 : -1;
+    let i=0;
+    function type(){
+      speech.textContent=text.slice(0,++i);
+      if(i<text.length) later(i===pause?310:39,type);
+    }
+    type();
+  }
+  box.addEventListener("close",()=>timers.forEach(clearTimeout),{once:true});
+  box.onclick=()=>box.close();
+  box.showModal();
+  line(0);
+  later(2450,()=>line(1));
+  later(4330,()=>box.classList.add("leaving"));
+  later(4670,()=>box.close());
+}
+encounter();
 all(".prev").forEach(el => el.onclick = () => showFrame(frame-1));
 all(".next").forEach(el => el.onclick = () => showFrame(frame+1));
 $(".shot").onclick = () => {dialog.showModal();showFrame(frame)};
