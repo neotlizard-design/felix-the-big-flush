@@ -80,42 +80,62 @@ function setLanguage(lang) {
   syncFilm();
   showFrame(frame);
 }
-$("#language").onchange = e => {
-  setLanguage(e.target.value);
+function chooseLanguage(lang){
+  setLanguage(lang);
   try {localStorage.setItem("felix-lang",language)} catch {}
-};
+}
+$("#language").onchange = e => chooseLanguage(e.target.value);
 let saved;
 try {saved=localStorage.getItem("felix-lang")} catch {}
 setLanguage(saved);
 function encounter(){
   const box=$("#encounter");
   if(location.hash || !box.showModal) return;
-  const ru=language==="ru";
-  const lines=ru ? ["Феликс... помнишь, как ты ел курицу?", "Увидимся очень скоро."] :
-    ["פליקס... אכלת עוף, אתה זוכר?", "ניפגש בקרוב מאוד."];
-  const speech=box.querySelector(".speech");
-  speech.setAttribute("aria-label",ru?"Пропустить":"דילוג");
-  $("#taunt").textContent=lines.join(" ");
-  const timers=[];
-  function later(ms,fn){timers.push(setTimeout(fn,ms))}
-  function line(n){
-    const text=lines[n];
-    if(motion.matches){speech.textContent=text;return}
-    const pause=n===0 ? text.indexOf("...")+3 : -1;
-    let i=0;
-    function type(){
-      speech.textContent=text.slice(0,++i);
-      if(i<text.length) later(i===pause?310:39,type);
-    }
-    type();
-  }
-  box.addEventListener("close",()=>timers.forEach(clearTimeout),{once:true});
-  box.onclick=()=>box.close();
+  const chooser=$("#choose"), speech=box.querySelector(".speech");
+  const words=speech.querySelector("span");
+  let timer;
+  function later(ms,fn){timer=setTimeout(fn,ms)}
+  box.addEventListener("close",()=>clearTimeout(timer),{once:true});
+  chooser.querySelector('[data-lang="'+language+'"]').autofocus=true;
   box.showModal();
-  line(0);
-  later(2450,()=>line(1));
-  later(4330,()=>box.classList.add("leaving"));
-  later(4670,()=>box.close());
+  chooser.onclick=e=>{
+    const lang=e.target.closest("[data-lang]")?.dataset.lang;
+    if(!lang)return;
+    chooseLanguage(lang);
+    const ru=lang==="ru";
+    const lines=ru ? ["Феликс... помнишь, как ты ел курицу?", "Увидимся очень скоро."] :
+      ["פליקס... אכלת עוף, אתה זוכר?", "ניפגש בקרוב מאוד."];
+    chooser.hidden=true;
+    box.setAttribute("aria-labelledby","taunt");
+    speech.hidden=false;
+    speech.setAttribute("aria-label",ru?"Пропустить":"דילוג");
+    speech.focus({preventScroll:true});
+    box.addEventListener("click",()=>box.close(),{once:true});
+    e.stopPropagation();
+    function line(n){
+      const text=lines[n];
+      $("#taunt").textContent=text;
+      words.classList.toggle("angry",n===1);
+      let i=0;
+      function type(){
+        i=motion.matches?text.length:i+1;
+        words.textContent=text.slice(0,i);
+        if(i===text.length){
+          if(!n)later(motion.matches?3000:1450,()=>line(1));
+          else later(2100,()=>{
+            box.classList.add("leaving");
+            later(330,()=>box.close());
+          });
+          return;
+        }
+        const delay=text[i-1]==="." ? (text[i]==="."?215:760) :
+          text[i-1]===","?375 : text[i-1]===" "?(n?265:115) : (n?94:76);
+        later(delay,type);
+      }
+      type();
+    }
+    line(0);
+  };
 }
 encounter();
 all(".prev").forEach(el => el.onclick = () => showFrame(frame-1));

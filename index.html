@@ -8,8 +8,8 @@
 <meta name="description" content="פליקס נקלע להרפתקה בשישה עולמות מתחת לבסיס חתירה. הורידו בחינם ל־Windows ול־Mac.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" as="image" href="assets/felix.webp">
-<link rel="stylesheet" href="style.css?v=155-intro">
-<script defer src="site.js?v=155-intro"></script>
+<link rel="stylesheet" href="style.css?v=155-languages">
+<script defer src="site.js?v=155-languages"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -98,8 +98,15 @@
 </main>
 <footer><a href="#home" aria-label="Felix: The Big Flush"><svg><use href="#sigil"/></svg></a><span dir="ltr">Felix: The Big Flush &nbsp; · &nbsp; Ronen Model</span></footer>
 <dialog><button class="close" aria-label="סגירה">×</button><img alt=""><div class="bar"><button class="prev" aria-label="הקודם"><svg><use href="#arrow"/></svg></button><strong class="caption"></strong><button class="next" aria-label="הבא"><svg><use href="#arrow"/></svg></button></div></dialog>
-<dialog id="encounter" aria-labelledby="taunt">
- <button class="speech" type="button" autofocus></button>
- <span class="sr" id="taunt"></span>
+<dialog id="encounter" aria-labelledby="choose-title">
+ <div id="choose" dir="rtl">
+  <div id="choose-title"><span lang="he">בחרו שפה</span><span lang="ru" dir="ltr">Выберите язык</span></div>
+  <div class="languages">
+   <button type="button" lang="he" data-lang="he">עברית</button>
+   <button type="button" lang="ru" dir="ltr" data-lang="ru">Русский</button>
+  </div>
+ </div>
+ <button class="speech" type="button" hidden><span aria-hidden="true"></span></button>
+ <span class="sr" id="taunt" aria-live="polite"></span>
 </dialog>
 </body></html>

@@ -238,10 +238,32 @@ details[open] p,details[open] a{animation:appear .35s both}
 
 /* A brief anonymous message before the landing page. */
 #encounter{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;background:#000;color:white;transition:opacity .32s}
-#encounter[open]{display:grid;place-items:center;animation:none;cursor:pointer}
+#encounter[open]{display:grid;place-items:center;animation:none}
 #encounter::backdrop{background:transparent}
 #encounter.leaving{opacity:0}
 #encounter .speech{position:relative;width:min(86vw,560px);min-height:5.1em;display:grid;align-content:center;padding:.9em 1.15em;background:white;color:#080808;font:700 clamp(21px,4.8vw,31px)/1.35 "Courier New",monospace;letter-spacing:.01em;text-wrap:balance;text-align:start;box-shadow:0 -5px #fff,0 5px #fff,-5px 0 #fff,5px 0 #fff}
 #encounter .speech::after{content:"";position:absolute;bottom:-.76em;left:14%;width:1em;height:.7em;background:white;clip-path:polygon(0 0,100% 0,100% 22%,80% 22%,80% 44%,60% 44%,60% 66%,40% 66%,40% 88%,20% 88%,20% 100%,0 100%)}
 #encounter .speech:focus-visible{outline:2px solid white;outline-offset:-4px}
 @media(prefers-reduced-motion:reduce){#encounter{transition:none}}
+
+#encounter [hidden]{display:none}
+#choose{width:min(86vw,520px);text-align:center;font-weight:700}
+#choose-title{display:flex;align-items:center;justify-content:center;gap:.72em;font-size:clamp(18px,4.6vw,27px)}
+#choose-title::before{content:"";width:5px;height:5px;background:#ef2435;order:1}
+#choose-title span:last-child{order:2}
+.languages{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,24px);margin-top:30px}
+.languages button{padding:14px 0;border:3px solid white;font:700 clamp(21px,5vw,28px)/1.25 "Courier New",monospace}
+.languages button:is(:focus-visible,:hover,:active){background:#fff;color:#080808;outline:none}
+#encounter .speech span{display:block}
+#encounter .angry{color:#ce0016}
+@media(prefers-reduced-motion:no-preference){
+ #encounter .angry{animation:angry-voice .21s steps(1) infinite}
+}
+@keyframes angry-voice{
+ 0%,100%{transform:translate(0,-1px)}
+ 18%{transform:translate(2px,1px)}
+ 36%{transform:translate(-1px,0)}
+ 55%{transform:translate(1px,-2px)}
+ 74%{transform:translate(-2px,1px)}
+ 89%{transform:translate(1px,0)}
+}
