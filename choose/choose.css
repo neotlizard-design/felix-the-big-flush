@@ -1,0 +1,56 @@
+/* מסך הבחירה. שתי כרזות שוות, בלי תפריט, בלי צליל ובלי קובץ אחד מהאתרים עצמם. */
+@font-face{font-family:Deja;src:url(dejavu.woff2);font-display:swap}
+/* הגבול של עידו בכרזה השנייה. נרשם כאורך כדי שיזוז חלק. */
+@property --rx{syntax:"<percentage>";inherits:true;initial-value:34%}
+@property --ry{syntax:"<percentage>";inherits:true;initial-value:26%}
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#071118}
+body{margin:0;color:#fff3d7;font:16px/1.4 Deja,Arial,sans-serif;font-synthesis:none;
+ background:linear-gradient(90deg,#1d1a2c,#0c1a26 50%,#04292c) fixed}
+/* הרוחב נגזר גם מהגובה, כדי ששתי הכרזות יהיו על המסך בלי לגלול. */
+.choice{--w:min(46vw,860px,(100dvh - 240px)*16/9);min-height:100dvh;padding:28px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,5vh,52px)}
+h1{margin:0;font-weight:400;font-size:clamp(21px,2.9vw,46px);line-height:1.25;text-align:center;text-shadow:0 4px 0 #0009}
+h1 span{white-space:nowrap}
+h1 i{font-style:normal;color:#66eed3;margin:0 .15em}
+.posters{display:flex;gap:clamp(14px,2.2vw,40px);justify-content:center}
+.poster{width:var(--w);display:block;color:inherit;text-decoration:none;background:#101d32;border:2px solid #b8e8ff33;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0008;transition:border-color .25s,background .25s}
+.art{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+.art>img:not(.logo){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.name{display:block;padding:clamp(9px,1.1vw,18px) clamp(12px,1.4vw,24px);font-size:clamp(14px,1.45vw,25px);text-align:left;white-space:nowrap}
+.name b{font-weight:400;color:#ffcf74;margin-right:.55em}
+.poster .logo{position:absolute;left:3.5%}
+.one .logo{width:44%;height:auto;top:27%}
+.two .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060d16c4,#060d1680 24%,#060d1600 42%)}
+.two .logo{z-index:1;top:29%;text-align:center;line-height:1.02;text-shadow:0 .07em 0 #000a}
+.two .logo b{display:block;font-weight:400;font-size:8.6cqw}
+.two .logo i{display:block;font-style:normal;color:#ffcf74;font-size:3.8cqw;margin-top:.22em}
+.two .logo::after{content:"";display:block;width:72%;height:.45cqw;margin:2cqw auto 0;background:#66eed3}
+/* במנוחה המסכה נחה על החלק שכבר אפור בציור. במעבר היא בולעת עוד קצת מהפרחים. */
+.two{--rx:34%;--ry:26%;transition:border-color .25s,background .25s,--rx .7s ease-out,--ry .7s ease-out}
+.taken{filter:grayscale(1) contrast(1.04);-webkit-mask:radial-gradient(ellipse var(--rx) var(--ry) at 92% 6%,#000 84%,#0000);mask:radial-gradient(ellipse var(--rx) var(--ry) at 92% 6%,#000 84%,#0000)}
+.poster:hover,.poster:focus-visible{border-color:#ffcf74;background:#33405c}
+.two:hover,.two:focus-visible{--rx:61%;--ry:47%}
+.poster:focus-visible{outline:4px solid #66eed3;outline-offset:5px}
+@media (orientation:portrait),(max-width:560px){
+ .choice{--w:min(100vw - 24px,(100dvh - 210px)/2*16/9);padding:16px 12px;gap:18px}
+ .posters{flex-direction:column;align-items:center;gap:16px}
+ .name{padding:9px 14px;font-size:clamp(15px,4.2vw,28px)}
+}
+@media (max-height:480px) and (orientation:landscape){
+ .choice{--w:min(47vw,(100dvh - 118px)*16/9);padding:10px;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.poster,.two{transition:none}}
+
+.two img.logo{width:36%;top:30%;filter:drop-shadow(0 2px 6px #0008)}
+body{background:radial-gradient(ellipse at 78% 38%,#07494b80,transparent 48%),radial-gradient(ellipse at 20% 54%,#623b284f,transparent 49%),#071118}
+@media(prefers-reduced-motion:no-preference){
+ .poster{animation:land .72s cubic-bezier(.2,.78,.2,1) backwards;transition:transform .45s,box-shadow .45s,border-color .3s}
+ .two{animation-delay:.11s;transition:transform .45s,box-shadow .45s,border-color .3s,--rx .8s ease-out,--ry .8s ease-out}
+ .poster:is(:hover,:focus-visible){transform:translateY(-6px);box-shadow:0 24px 60px #000a,0 0 44px #ffcf7417}
+ .art>img:not(.logo){transition:transform 1s cubic-bezier(.2,.78,.2,1)}
+ .poster:is(:hover,:focus-visible) .art>img:not(.logo){transform:scale(1.055)}
+ .art::before{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(115deg,transparent 38%,#ffe3a438,transparent 60%);transform:translateX(-110%);pointer-events:none}
+ .poster:is(:hover,:focus-visible) .art::before{animation:glint 1.12s ease-out}
+ @keyframes land{from{transform:translateY(32px) scale(.96);opacity:0}}
+ @keyframes glint{to{transform:translateX(110%)}}
+}

@@ -4,14 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#051516">
-<title>Felix: The Big Flush — הורדת המשחק</title>
-<meta name="description" content="פליקס נקלע להרפתקה בשישה עולמות מתחת לבסיס חתירה. הורידו בחינם ל־Windows ול־Mac.">
+<title>Felix — בחרו משחק / Выберите игру</title>
+<meta name="description" content="Felix: The Big Flush ו־Felix 2: Paradise Lost. בחרו משחק / Выберите игру.">
 <link rel="icon" href="assets/icon.png">
-<link rel="preload" as="image" href="assets/felix.webp">
-<link rel="stylesheet" href="style.css?v=155-autoplay">
-<script defer src="site.js?v=155-autoplay"></script>
+<script>
+// בלי פרמטר מוצגת רק הבחירה. ?game=1, וגם קישור ישן לפרק באתר (#gallery), פותחים את האתר של המשחק הראשון.
+// כל משחק נטען רק אחרי שבחרו בו, ולכן שני הצדדים יושבים בתבניות והסגנון נבחר כאן.
+const first=new URLSearchParams(location.search).get("game")==="1" || location.hash.length>1;
+if(first){
+  document.title="Felix: The Big Flush — הורדת המשחק";
+  document.querySelector("meta[name=description]").content="פליקס נקלע להרפתקה בשישה עולמות מתחת לבסיס חתירה. הורידו בחינם ל־Windows ול־Mac.";
+}
+document.write(first ?
+  '<link rel="preload" as="image" href="assets/felix.webp"><link rel="stylesheet" href="style.css?v=155-autoplay"><link rel="stylesheet" href="choose/switch.css?v=1">' :
+  '<link rel="stylesheet" href="choose/choose.css?v=3">');
+</script>
 </head>
 <body>
+<noscript><p>בלי JavaScript האתר לא נפתח. / Для сайта нужен JavaScript.</p></noscript>
+<template id="both">
+<main class="choice">
+<h1><span lang="he">בחרו משחק</span> <i aria-hidden="true">/</i> <span lang="ru" dir="ltr">Выберите игру</span></h1>
+<div class="posters">
+<a class="poster one" href="?game=1" aria-label="01, Felix: The Big Flush">
+<span class="art"><img src="choose/1.webp" alt="" width="1200" height="675"><img class="logo" src="choose/logo.webp" alt="" width="700" height="350"></span>
+<span class="name" dir="ltr"><b>01</b> Felix: The Big Flush</span>
+</a>
+<a class="poster two" href="paradise-lost/" aria-label="02, Felix 2: Paradise Lost">
+<span class="art"><img src="choose/2.webp" alt="" width="1200" height="675"><img class="taken" src="choose/2.webp" alt="" width="1200" height="675"><img class="logo" src="choose/paradise.webp" alt="Felix 2: Paradise Lost"></span>
+<span class="name" dir="ltr"><b>02</b> Felix 2: Paradise Lost</span>
+</a>
+</div>
+</main>
+</template>
+<template id="first">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="sigil" viewBox="0 0 90 74">
  <g fill="none" stroke="currentColor" stroke-width="1.65">
@@ -109,4 +135,15 @@
  <button class="speech" type="button" hidden><span aria-hidden="true"></span></button>
  <span class="sr" id="taunt" aria-live="polite"></span>
 </dialog>
+<a class="switch" href="./"><span lang="he">בחירת משחק</span> <i aria-hidden="true">/</i> <span lang="ru" dir="ltr">Выбор игры</span></a>
+</template>
+<script>
+document.body.append(document.getElementById(first?"first":"both").content);
+if(first) for(const src of ["site.js?v=155-autoplay","choose/switch.js?v=1"]){
+  const code=document.createElement("script");
+  code.src=src;
+  code.async=false;
+  document.body.append(code);
+}
+</script>
 </body></html>
